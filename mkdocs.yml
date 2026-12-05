@@ -65,6 +65,7 @@ nav:
     - <span>Introduction</span>:
       - basics/index.md
       - basics/portal.md
+      - basics/delete-account.md
       - basics/standardcommands.md
       - basics/glossary.md
     - <span>Installation</span>:
@@ -143,6 +144,7 @@ nav:
       - adv-topics/sip-phone.md
       - adv-topics/broadcastify.md
       - adv-topics/tlb.md
+      - howto/wt-appauth.md
     - <span>Radio &amp; Audio</span>:
       - adv-topics/archivedir.md
       - adv-topics/audio-level.md

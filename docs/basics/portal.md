@@ -216,3 +216,6 @@ You will be prompted to enter your callsign and email address that you registere
 ![Step 2 Password Form](img/21_password_form.png){width="400"}
 
 If your information is valid, further instructions will be sent via email.
+
+## Delete Your Account
+To permanently delete your Portal account, along with all of your servers and node numbers, see [Delete Your Portal Account](./delete-account.md).
