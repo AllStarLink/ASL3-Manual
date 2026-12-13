@@ -44,7 +44,7 @@ When you have successfully logged in, the **Login/Sign Up** link at the top of t
 
 From the **Portal** menu, click **Server Settings**.
 
-![Step 7 Server Settings](img/4_node_settings.png){width="400"}
+![Step 7 Server Settings](img/4a_server_settings.png){width="400"}
 
 Since this is the first time you've logged in and you don't currently have any nodes assigned to you, click the **Proceed with Server Setup** button to continue.
 
@@ -66,15 +66,15 @@ Go back up to the top menu bar, and under the **Portal** menu select **Node Sett
 
 ![Step 11 Node Settings](img/4_node_settings.png){width="400"}
 
-Now, you can click **Continue** to proceed to the **Request/Extend/Remove** page.
+In the **Node numbers** box, click **Manage node numbers** to open the **Node Numbers** page.
 
 ![Step 9 Request Node](img/9_request_node.png){width="400"}
 
-On the **Request/Extend/Remove** page, **Request** will be in **bold** as this is your initial request. Ensure the server you created is selected in the **Server** box, and then click **Submit**.
+As this is your initial request, the page shows **Get your first node number**. Ensure the server you created is selected in the **Server** box, and then click **Get my node number**.
 
 ![Step 10 Request](img/10_request.png){width="400"}
 
-That's it! On the page that opens, you will see your newly assigned node number.
+That's it! You will be taken to your **Node Settings** page, where you will see your newly assigned node number.
 
 ![Step 11 Done](img/11_new_node.png){width="400"}
 
@@ -82,10 +82,10 @@ That's it! On the page that opens, you will see your newly assigned node number.
     Your first node number is automatically approved. If you need additional nodes, you should consider doing the NXX extension (to create up to ten nodes, based off your initial node number). If you need a completely different additional node number, additional node requests are subject to admin approval.
 
 !!! note "Node Password"
-    Take note that on this screen, you will find the *password* for your node (hover your mouse over the password field). You can double-click the password, and then type ctrl-c to copy it to your clip board. **You will need this later when setting up the ASL3 software to register with the AllStarLink servers.**
+    Take note that on this screen, you will find the *password* for your node (click the **Show** button in the **Password** column). You can double-click the password, and then type ctrl-c to copy it to your clip board. **You will need this later when setting up the ASL3 software to register with the AllStarLink servers.**
 
 ## Node Number Extension (NXX)
-Node numbers are a limited resource. If you are just starting out, you would be strongly encouraged to click the **Continue** button on your **Node Settings** page, and complete the [Node Number Extension (NNX)](../adv-topics/nnx.md) process. This will add a *zero* to the end of your primary node number (ie 63001 becomes 630010), and open up an additional nine node numbers (ie 630011-630019) for your use.
+Node numbers are a limited resource. If you are just starting out, you would be strongly encouraged to click the **Manage node numbers** button on your **Node Settings** page, and complete the [Node Number Extension (NNX)](../adv-topics/nnx.md) process. This will add a *zero* to the end of your primary node number (ie 63001 becomes 630010), and open up an additional nine node numbers (ie 630011-630019) for your use.
 
 ## Editing Node Parameters
 Each node number you create has individual parameters associated with it. From your **Node Settings** page, click on the node number to edit its parameters.
@@ -189,9 +189,9 @@ From the **Portal** menu, click **Node Settings**.
 
 Here you will find all your currently assigned node numbers.
 
-![Step 2 Node List](../adv-topics/img/6_NNX_New_Nodes.png){width="400"}
+![Step 2 Node List](img/11_new_node.png){width="400"}
 
-Click **Continue** if you want to add or remove nodes.
+Click **Manage node numbers** if you want to add or remove nodes.
 
 ## Change Node Password
 When your node was created, it was assigned a random password. This password is used during the provisioning of your ASL3 installation to allow it to authenticate to the registration servers.

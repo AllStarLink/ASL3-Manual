@@ -16,7 +16,7 @@ You may not need to delete your whole account:
 
 - **Changed callsign?** Use [Change Callsign](./portal.md#change-callsign) to keep your account and nodes.
 - **New email address?** Update it in **Account Settings**.
-- **Don't need one node any more?** Remove just that node from **Node Settings** by clicking **Continue** (see [Find My Node Number](./portal.md#find-my-node-number)).
+- **Don't need one node any more?** Give up just that node number from **Node Settings** by clicking **Manage node numbers** (see [Find My Node Number](./portal.md#find-my-node-number)).
 - **Want to stop the newsletter?** Clear the news option in **Account Settings**.
 
 If you plan to register again, write down your node numbers first. You can ask for new node numbers after you register again, but you will not get the old ones back.
