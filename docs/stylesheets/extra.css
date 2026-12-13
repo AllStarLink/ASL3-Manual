@@ -1,66 +1,645 @@
+/* ==========================================================================
+   AllStarLink Manual: "Signal Network" theme
+   Matches the AllStarLink website style guide (ASL-Website STYLE_GUIDE.md,
+   public/assets/css/allstar.css). Keep the tokens below in step with it.
+
+   1. Tokens
+   2. Base
+   3. Header and tabs
+   4. Navigation sidebars
+   5. Content page and headings
+   6. Admonitions
+   7. Code, tables, buttons
+   8. Footer
+   ========================================================================== */
+
+
+/* ==========================================================================
+   1. Tokens
+   ========================================================================== */
+:root {
+  /* Signal Network palette */
+  --asl-night: #081721;
+  --asl-night-soft: #0d2630;
+  --asl-ink: #10212b;
+  --asl-muted: #56656d;
+  --asl-paper: #f3f4ee;
+  --asl-surface: #ffffff;
+  --asl-surface-alt: #e9eeea;
+  --asl-line: #d5ddd8;
+  --asl-hover: #edf4f2;
+  --asl-signal: #b7ef4a;
+  --asl-signal-deep: #75a816;
+  --asl-rf: #16bfd1;
+  --asl-rf-deep: #087482;
+  --asl-rf-darker: #055a65;
+  --asl-beacon: #f2b544;
+  --asl-alert: #d9594c;
+  --asl-online: #27843b;
+  --asl-focus: #087c8c;
+  --asl-radius: 12px;
+  --asl-radius-sm: 7px;
+  --asl-shadow: 0 1px 2px rgba(8, 23, 33, .06), 0 10px 28px rgba(8, 23, 33, .08);
+  --asl-spectrum: linear-gradient(90deg, var(--asl-signal), var(--asl-rf));
+}
+
 [data-md-color-scheme="allstarlink"] {
-    /* Primary color shades */
-    --md-primary-fg-color:               hsl(86.28, 71.6%, 33.14%);
-    --md-primary-fg-color--light:        hsl(86.28, 71.6%, 33.14%);
-    --md-primary-fg-color--dark:         hsl(86.28, 71.6%, 33.14%);
+  --md-primary-fg-color: var(--asl-night);
+  --md-primary-fg-color--light: var(--asl-night-soft);
+  --md-primary-fg-color--dark: var(--asl-night);
+  --md-primary-bg-color: #fff;
+  --md-primary-bg-color--light: #e9f0ee;
 
-    /* Accent color shades */
-    --md-accent-fg-color:                hsl(86.28, 71.6%, 33.14%);
-    --md-accent-fg-color--transparent:   hsl(86.28, 71.6%, 33.14%);
+  --md-accent-fg-color: var(--asl-rf-darker);
+  --md-accent-fg-color--transparent: rgba(8, 116, 130, .1);
+  --md-accent-bg-color: #fff;
 
-    --md-text-font-family: var(--md-text-font, _),
-        -apple-system, BlinkMacSystemFont,
-        "Segoe UI", Roboto,
-        Helvetica, Arial, sans-serif;
+  --md-default-fg-color: var(--asl-ink);
+  --md-default-fg-color--light: var(--asl-muted);
+  --md-default-fg-color--lighter: rgba(16, 33, 43, .32);
+  --md-default-fg-color--lightest: rgba(16, 33, 43, .07);
+  --md-default-bg-color: var(--asl-paper);
+  --md-default-bg-color--light: rgba(243, 244, 238, .7);
 
-    --md-code-font-family: var(--md-code-font, _),
-        SFMono-Regular,
-        Consolas,
-        "Roboto Mono",
-        Menlo, monospace;
+  --md-typeset-color: var(--asl-ink);
+  --md-typeset-a-color: var(--asl-rf-deep);
+  --md-typeset-table-color: var(--asl-line);
+  --md-typeset-table-color--light: var(--asl-hover);
+  --md-typeset-mark-color: rgba(242, 181, 68, .35);
 
-    /* The navbar header */
-    .md-header {
-        background: linear-gradient(#73B51F, #5c9118);
-        color: white;
-    }
+  --md-code-fg-color: var(--asl-ink);
+  --md-code-bg-color: #eef1ec;
+  --md-code-bg-color--light: #eef1ecb3;
+  --md-code-bg-color--lighter: #eef1ec4d;
 
-    .md-tabs {
-        color: white;
-    }
-    .md-tabs__item--active{
-        border-bottom-color: black;
-        border-bottom-width: 2px;
-    }
+  --md-footer-bg-color: var(--asl-night);
+  --md-footer-bg-color--dark: #050f16;
 
-    .md-search__button {
-        color: white;
-    }
+  --md-text-font-family: "Barlow", system-ui, -apple-system,
+    "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --md-code-font-family: ui-monospace, SFMono-Regular, Consolas,
+    "Liberation Mono", Menlo, monospace;
+}
 
-    .md-search__button::after {
-        color: black;
-    }
 
-    /* Link Colors */
-    --md-typeset-a-color:var(--md-accent-fg-color);
+/* ==========================================================================
+   2. Base
+   ========================================================================== */
+body {
+  -webkit-font-smoothing: antialiased;
+  font-family: var(--md-text-font-family);
+}
 
-    /* General Typography */
-    .md-typeset {
-        line-height: 1.5em;
-    }
+/* Faint grid texture on the paper background, as on the website */
+.md-container {
+  background:
+    linear-gradient(rgba(8, 23, 33, .018) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(8, 23, 33, .018) 1px, transparent 1px),
+    var(--asl-paper);
+  background-size: 32px 32px;
+}
 
-    .md-typeset h1 {
-        line-height: 1.5em;
-        margin: 0 0 0.5em 0;
-    }
+code, kbd, pre {
+  font-family: var(--md-code-font-family);
+}
 
-    .md-typeset li {
-        line-height: 1.5em;
-        margin: 0 0 0.3em 0;
-    }
+/* One clear 3px focus ring everywhere */
+:focus-visible,
+.md-typeset :focus-visible {
+  outline: 3px solid var(--asl-focus);
+  outline-offset: 2px;
+}
 
-    .md-nav__link--active > .md-ellipsis {
-        color: black;
-        text-decoration-color: black;
-    }
+::selection {
+  background: #cae69a;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+
+/* ==========================================================================
+   3. Header and tabs
+   ========================================================================== */
+.md-header {
+  color: #e9f0ee;
+  background:
+    linear-gradient(90deg, rgba(22, 191, 209, .08), transparent 32%),
+    var(--asl-night);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+.md-header--shadow {
+  box-shadow: 0 5px 20px rgba(2, 14, 22, .25);
+}
+
+/* Lime rule under the header (under the tabs when they show) */
+.md-header {
+  border-bottom: 3px solid var(--asl-signal);
+}
+
+.md-header__inner {
+  padding-top: 0;
+  padding-bottom: 0;
+}
+
+/* Logo on a white plate with a slanted right edge, echoing the star's angles */
+.md-header__button.md-logo {
+  align-self: stretch;
+  display: flex;
+  align-items: center;
+  margin: 0 .4rem 0 0;
+  padding: 0 1.5rem 0 .7rem;
+  background: #fff;
+  clip-path: polygon(0 0, 100% 0, calc(100% - 1rem) 100%, 0 100%);
+}
+
+.md-header__button.md-logo img {
+  height: 1.9rem;
+}
+
+.md-header__button.md-logo:focus-visible {
+  outline-offset: -3px;
+}
+
+.md-header__title {
+  font-weight: 600;
+  letter-spacing: -.01em;
+}
+
+.md-header__button.md-icon,
+.md-header__source,
+.md-header__topic {
+  color: #e9f0ee;
+}
+
+/* Search box on the dark header */
+.md-search__button {
+  color: #e9f0ee;
+}
+
+@media screen and (min-width: 45em) {
+  .md-search__button {
+    background-color: rgba(255, 255, 255, .08);
+    border: 1px solid rgba(255, 255, 255, .22);
+    border-radius: 999px;
+  }
+
+  .md-search__button:hover,
+  .md-search__button:focus {
+    color: #fff;
+    background-color: rgba(22, 191, 209, .16);
+  }
+}
+
+.md-search__button::before {
+  background-color: currentColor;
+}
+
+.md-search__button::after {
+  color: var(--asl-night);
+  background: #d4dedc;
+}
+
+/* Section tabs sit on the same night band */
+.md-tabs {
+  color: #e9f0ee;
+  background: transparent;
+  box-shadow: none;
+}
+
+.md-tabs__link {
+  font-weight: 500;
+  opacity: .82;
+}
+
+.md-tabs__link:hover,
+.md-tabs__link:focus {
+  color: #fff;
+  opacity: 1;
+}
+
+.md-tabs__item--active {
+  border-bottom: 3px solid var(--asl-signal);
+}
+
+.md-tabs__item--active .md-tabs__link {
+  color: #fff;
+}
+
+
+/* ==========================================================================
+   4. Navigation sidebars
+   ========================================================================== */
+.md-nav {
+  font-size: .72rem;
+}
+
+.md-nav__link {
+  color: var(--asl-ink);
+}
+
+.md-nav--primary .md-nav__link[href]:hover:not(.md-nav__link--active),
+.md-nav--primary .md-nav__link[for]:hover:not(.md-nav__link--active) {
+  color: var(--asl-rf-darker);
+  background: var(--asl-hover);
+}
+
+.md-nav--primary .md-nav__item .md-nav__link--active,
+.md-nav__item .md-nav__link--active {
+  color: var(--asl-rf-darker);
+  background: rgba(8, 116, 130, .1);
+}
+
+/* Section labels in the sidebar read like eyebrows */
+.md-nav__item--section > .md-nav__link {
+  color: var(--asl-muted);
+  font-size: .62rem;
+  font-weight: 700;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
+
+/* Mobile drawer title band */
+.md-nav--primary .md-nav__title[for="__drawer"] {
+  color: #fff;
+  background: var(--asl-night);
+  border-bottom: 3px solid var(--asl-signal);
+}
+
+.md-nav--primary .md-nav__title .md-nav__button.md-logo {
+  padding: .3rem .5rem;
+  background: #fff;
+  border-radius: var(--asl-radius-sm);
+}
+
+
+/* ==========================================================================
+   5. Content page and headings
+   ========================================================================== */
+
+/* The text sits on a white page, like the website's text pages */
+.md-content__inner {
+  padding: clamp(1rem, 2.5vw, 2rem) clamp(1rem, 3vw, 2.5rem);
+  background: var(--asl-surface);
+  border: 1px solid var(--asl-line);
+  border-radius: var(--asl-radius);
+  box-shadow: var(--asl-shadow);
+}
+
+.md-content__inner::before {
+  display: none;
+}
+
+@media screen and (max-width: 44.984375em) {
+  .md-content__inner {
+    margin: 0 0 1.2rem;
+    border-radius: 0;
+    border-inline: 0;
+  }
+}
+
+.md-typeset {
+  font-size: .8rem;
+  line-height: 1.65;
+  letter-spacing: 0;
+}
+
+.md-typeset a {
+  text-underline-offset: .15em;
+}
+
+.md-typeset a:hover,
+.md-typeset a:focus {
+  color: var(--asl-rf-darker);
+  text-decoration: underline;
+}
+
+.md-typeset h1,
+.md-typeset h2,
+.md-typeset h3,
+.md-typeset h4 {
+  color: var(--asl-night);
+}
+
+/* Page title with a short spectrum bar beneath */
+.md-typeset h1 {
+  margin: 0 0 1em;
+  font-size: 2em;
+  font-weight: 700;
+  letter-spacing: -.035em;
+  line-height: 1.15;
+}
+
+.md-typeset h1::after {
+  content: "";
+  display: block;
+  width: 2.5rem;
+  height: 4px;
+  margin-top: .45em;
+  background: var(--asl-spectrum);
+}
+
+/* Section headings on a rule with a spectrum tick */
+.md-typeset h2 {
+  position: relative;
+  margin: 2em 0 .7em;
+  padding-top: 1.1em;
+  border-top: 1px solid var(--asl-line);
+  font-size: 1.45em;
+  font-weight: 700;
+  letter-spacing: -.02em;
+  line-height: 1.25;
+}
+
+.md-typeset h2::before {
+  content: "";
+  position: absolute;
+  top: -2px;
+  left: 0;
+  width: 2.5rem;
+  height: 3px;
+  background: var(--asl-spectrum);
+}
+
+.md-typeset h1 + h2 {
+  margin-top: 0;
+  padding-top: 0;
+  border-top: 0;
+}
+
+.md-typeset h1 + h2::before {
+  display: none;
+}
+
+.md-typeset h3 {
+  margin: 1.6em 0 .5em;
+  font-size: 1.2em;
+  font-weight: 700;
+  letter-spacing: -.01em;
+}
+
+.md-typeset h4 {
+  font-weight: 600;
+}
+
+.md-typeset .headerlink {
+  color: var(--md-default-fg-color--lighter);
+}
+
+.md-typeset .headerlink:hover,
+.md-typeset .headerlink:focus,
+.md-typeset :target > .headerlink {
+  color: var(--asl-rf-deep);
+}
+
+.md-typeset ul li,
+.md-typeset ol li {
+  margin-bottom: .3em;
+}
+
+.md-typeset li::marker {
+  color: var(--asl-rf-deep);
+}
+
+.md-typeset strong,
+.md-typeset b {
+  font-weight: 600;
+}
+
+.md-typeset hr {
+  border-bottom: 1px solid var(--asl-line);
+}
+
+.md-typeset img {
+  border-radius: var(--asl-radius-sm);
+}
+
+.md-typeset kbd {
+  font-variant-numeric: tabular-nums;
+}
+
+
+/* ==========================================================================
+   6. Admonitions
+   Help boxes: a pale tint with a coloured left edge. Colour is always
+   paired with the title and icon.
+   ========================================================================== */
+.md-typeset .admonition,
+.md-typeset details {
+  --asl-adm-edge: var(--asl-rf);
+  --asl-adm-bg: #e6f4f3;
+  --asl-adm-icon: var(--asl-rf-deep);
+  font-size: .76rem;
+  color: var(--asl-ink);
+  background-color: var(--asl-adm-bg);
+  border: 0;
+  border-left: 4px solid var(--asl-adm-edge);
+  border-radius: 0 8px 8px 0;
+  box-shadow: none;
+}
+
+.md-typeset .admonition-title,
+.md-typeset summary {
+  color: var(--asl-night);
+  font-weight: 700;
+  background: none;
+}
+
+.md-typeset .admonition > .admonition-title::before,
+.md-typeset details > summary::before {
+  background-color: var(--asl-adm-icon);
+}
+
+.md-typeset details > summary::after {
+  color: var(--asl-adm-icon);
+}
+
+/* note, info, abstract, question: RF cyan (the default above) */
+
+/* tip, success: online green */
+.md-typeset .admonition:is(.tip, .hint, .important, .success, .check, .done),
+.md-typeset details:is(.tip, .hint, .important, .success, .check, .done) {
+  --asl-adm-edge: var(--asl-online);
+  --asl-adm-bg: #f1f8ee;
+  --asl-adm-icon: var(--asl-online);
+}
+
+/* warning: beacon amber */
+.md-typeset .admonition:is(.warning, .caution, .attention),
+.md-typeset details:is(.warning, .caution, .attention) {
+  --asl-adm-edge: var(--asl-beacon);
+  --asl-adm-bg: #fffaea;
+  --asl-adm-icon: #8a5a00;
+}
+
+/* danger, failure, bug: alert coral */
+.md-typeset .admonition:is(.danger, .error, .failure, .fail, .missing, .bug),
+.md-typeset details:is(.danger, .error, .failure, .fail, .missing, .bug) {
+  --asl-adm-edge: var(--asl-alert);
+  --asl-adm-bg: #fdf1f0;
+  --asl-adm-icon: #b23b30;
+}
+
+/* example, quote: neutral */
+.md-typeset .admonition:is(.example, .quote, .cite),
+.md-typeset details:is(.example, .quote, .cite) {
+  --asl-adm-edge: #9aa7a0;
+  --asl-adm-bg: var(--asl-surface-alt);
+  --asl-adm-icon: var(--asl-muted);
+}
+
+
+/* ==========================================================================
+   7. Code, tables, buttons
+   ========================================================================== */
+.md-typeset code {
+  border-radius: 4px;
+}
+
+/* Inline code keeps the website's plum so it stands apart from links */
+.md-typeset :not(pre, a) > code {
+  color: #8a2c5a;
+}
+
+.md-typeset pre > code {
+  border-radius: var(--asl-radius-sm);
+}
+
+.md-typeset .highlight {
+  border-radius: var(--asl-radius-sm);
+}
+
+.md-clipboard {
+  color: var(--asl-muted);
+}
+
+.md-clipboard:hover,
+.md-clipboard:focus {
+  color: var(--asl-rf-deep);
+}
+
+.md-typeset table:not([class]) {
+  font-size: .72rem;
+  font-variant-numeric: tabular-nums;
+  background: var(--asl-surface);
+  border: 1px solid var(--asl-line);
+  border-radius: var(--asl-radius-sm);
+}
+
+.md-typeset table:not([class]) th {
+  color: var(--asl-night);
+  background: var(--asl-surface-alt);
+  font-weight: 700;
+}
+
+.md-typeset table:not([class]) th,
+.md-typeset table:not([class]) td {
+  padding: .65em 1em;
+}
+
+.md-typeset table:not([class]) tbody tr:hover {
+  background-color: var(--asl-hover);
+}
+
+/* Primary buttons: RF cyan */
+.md-typeset .md-button {
+  color: var(--asl-rf-deep);
+  background: var(--asl-surface);
+  border: 2px solid var(--asl-rf-deep);
+  border-radius: var(--asl-radius-sm);
+  font-weight: 600;
+}
+
+.md-typeset .md-button--primary,
+.md-typeset .md-button:hover,
+.md-typeset .md-button:focus {
+  color: #fff;
+  background: var(--asl-rf-deep);
+  border-color: var(--asl-rf-deep);
+}
+
+.md-typeset .md-button--primary:hover,
+.md-typeset .md-button--primary:focus {
+  background: var(--asl-rf-darker);
+  border-color: var(--asl-rf-darker);
+}
+
+.md-top {
+  color: #fff;
+  background-color: var(--asl-night);
+}
+
+.md-top:hover,
+.md-top:focus {
+  color: var(--asl-night);
+  background-color: var(--asl-signal);
+}
+
+/* Search results */
+.md-search-result__article--document .md-search-result__title,
+.md-search-result mark {
+  color: var(--asl-rf-deep);
+}
+
+
+/* ==========================================================================
+   8. Footer
+   ========================================================================== */
+.md-footer {
+  position: relative;
+  color: #c5d1d1;
+  background-color: var(--asl-night);
+  border-top: 0;
+}
+
+/* Thin spectrum line along the top */
+.md-footer::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 3px;
+  background: var(--asl-spectrum);
+}
+
+.md-footer__link,
+.md-footer__title,
+.md-footer__direction {
+  color: #e9f0ee;
+}
+
+.md-footer__link:hover,
+.md-footer__link:focus {
+  color: #fff;
+}
+
+.md-footer__direction {
+  color: var(--asl-signal);
+  opacity: 1;
+}
+
+.md-footer-meta {
+  color: #c5d1d1;
+  background-color: #050f16;
+}
+
+html .md-footer-meta.md-typeset a,
+html .md-footer-meta.md-typeset a:not(:focus, :hover) {
+  color: #d9dcd4;
+}
+
+html .md-footer-meta.md-typeset a:hover,
+html .md-footer-meta.md-typeset a:focus {
+  color: #fff;
+}
+
+.md-footer :focus-visible {
+  outline-color: #fff;
 }
