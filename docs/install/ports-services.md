@@ -10,7 +10,7 @@ AllStarLink applications use various network ports for operation. Some ports may
 | **TCP/22** | SSH | Linux console/CLI access | Yes | Optional | |
 | **UDP/67** | DHCP Client | DHCP client for access assignment | Yes | Never | |
 | **TCP/80** | HTTP | ASL Web UI<br>Cockpit<br>Allmon3 | Yes | Optional | |
-| **TCP/443** | HTTP | ASL Web UI<br>Cockpit<br>Allmon3 | Yes | Optional | |
+| **TCP/443** | HTTPS | ASL Web UI<br>Cockpit<br>Allmon3 | Yes | Optional | |
 | **UDP/1667** | Voter | VOTER/RTCM connections to Asterisk | Required if using a VOTER/RTCM, otherwise no | Required if using a VOTER/RTCM, otherwise no | |
 | **UDP/4569** | IAX2 | Asterisk/app\_rpt | Required | Required | If using a non-standard UDP port for IAX2 connections then that port must be permitted instead. |
 | **TCP/5038** | Asterisk AMI | Asterisk AMI interface | Optional | Optional | Enable only if using Allmon3 on another host to monitor the system. In those cases, permit inbound access only sourced from the IP(s) requiring the access. |
