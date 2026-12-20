@@ -92,6 +92,7 @@ nav:
           - allmon3/config.md
           - allmon3/usermgmt.md
           - allmon3/https.md
+        - install/ports-services.md
     - <span>New &amp; Different</span>:
         - install/whats-new.md
         - basics/incompatibles.md
