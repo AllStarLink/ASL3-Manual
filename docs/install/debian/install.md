@@ -17,9 +17,6 @@ The following are the system requirements for an ASL3 system:
 | **Storage** | 8G (for OS + software) | - |
 | **Debian Version** | Debian 13 Trixie<br>Debian 12 Bookworm | Debian 13 Trixie |
 
-!!! note "UEFI / SecureBoot"
-    For x86_64/amd64 platforms, it is recommended to disable SecureBoot if you do not need that feature. While it is a good security feature, given that AllStarLink v3 requires building a kernel module, it adds likely-undesired complexity for most ASL users. If you need or want to use UEFI/SecureBoot see [the advanced topic document](../../adv-topics/uefi-secureboot.md).
-
 ## Debian OS Install
 
 You’re going to start off by installing a new Debian OS on your PC computer or virtual machine. There are instructions all over the internet that detail how to install Debian. Briefly you:

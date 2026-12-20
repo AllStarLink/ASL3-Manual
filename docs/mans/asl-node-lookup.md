@@ -16,9 +16,9 @@ Required arguments:
 
 Optional arguments:
 
-`--help`: show help
+`-h`, `--help`: show help
 
-`--verbose`: report additional information including the DNS "SOA" and "NS" records
+`-v`, `--verbose`: report additional information including the DNS "SOA" and "NS" records
 
 `--ns <name-server>`: issue DNS queries to the specified name server
 

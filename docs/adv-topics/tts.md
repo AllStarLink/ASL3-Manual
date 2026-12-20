@@ -1,91 +1,166 @@
 # ASL Text-to-Speech
-ASL provides the `asl-tts` command. This is a text to speech speaker for ASL3. It uses the [piper](https://github.com/rhasspy/piper) open source TTS system that is not dependent on cloud providers and has opensource voice models for dozens of languages.
+The `asl3-tts` package gives an ASL3 node text to speech. It uses the [piper](https://github.com/OHF-Voice/piper1-gpl) neural TTS engine, which runs on the node itself with no cloud service, and has free voices in dozens of languages.
 
-If the `asl-tts` command doesn't exist on your system, you will need to install the `asl3-tts` package:
+`asl3-tts` provides four commands:
+
+| Command | What it does |
+|-|-|
+| [`asl-tts`](../mans/asl-tts.md) | Speak text on a node now, or save it as a sound file |
+| [`asl-tts-voice`](../mans/asl-tts-voice.md) | List, install, inspect and remove voices |
+| [`asl-tts-soundpack`](../mans/asl-tts-soundpack.md) | Build a whole Asterisk voice pack, so the node's telemetry speaks in a piper voice |
+| [`asl-tts-nodenames`](../mans/asl-tts-nodenames.md) | Make node name files, so connected nodes are announced by callsign |
+
+Settings for all four are in `/etc/asl3-tts/asl3-tts.conf`.
+
+## Installing
+If the `asl-tts` command doesn't exist on your system, install the `asl3-tts` package:
 
 ```
 sudo apt install asl3-tts
 ```
 
-## Basic Operation
-`asl-tts` uses the `piper-tts` text to speech engine to generate ulaw files from text so that `Asterisk/apt_rpt` can speak any set of arbitrary text without needing to have a sound file installed for the word necessary. By default, `asl-tts` will cause `app_rpt` to immediately speak whatever text was specified.
+`asl3-tts` 3.0 runs on Debian 12 (Bookworm) and Debian 13 (Trixie), on amd64 and arm64 (including the Raspberry Pi).
 
-!!! Note "asl-tts has a time delay"
-    Running the `piper-tts` system takes a few seconds to compile the voice into the sound file. Larger text blocks may take tens of seconds to compile. `asl-tts` is not appropriate for time-sensitive communications such as speaking the current time.
-
-The command format is as follows:
+## Speaking on a Node
+By default, `asl-tts` makes `app_rpt` speak the text at once on the node given with `-n`. To say "Good morning" on node 63001:
 
 ```
-sudo -u asterisk asl-tts -n <node> -t 'TEXT' [ -v <voice> ] [ -f <file> ]
+sudo asl-tts -n 63001 -t "Good morning"
 ```
 
-The general use case is to speak to a node immediately. This this case speaking the text "Good morning" to node 63001 would look like this:
+Speaking needs permission to run `asterisk -rx`, so run `asl-tts` as `root` (with `sudo`) or as the `asterisk` user (`sudo -u asterisk asl-tts ...`).
+
+The TTS engine creates the audio and then plays it on the node. The playback follows normal `app_rpt` rules and will be played as soon as its turn arrives. The command will not preempt or "talk over" other traffic on the node. By default the text is played on the local node only (`rpt localplay`); add `-p` to play it on the node and all the nodes linked to it (`rpt playback`).
+
+!!! note "asl-tts has a time delay"
+    Making speech takes a second or two for short text, and longer for long text, mostly to load the voice. `asl-tts` is not suited to time-critical announcements. To speak the time or date, use [`asl-say`](../mans/asl-say.md), which uses the node's existing sound files.
+
+Keep in mind the differences between quoting in a shell command. In general, `"` and `'` work the same, but double quotes allow variable substitution and single quotes do not. This can be useful if you want to create text based on a system condition. For example, to speak the system's public IP address:
 
 ```
-sudo -u asterisk asl-tts -n 63001 -t 'Good morning'
+IPADDR=$(wget -q -O - checkip.dyndns.com | grep -Po "[\d\.]+")
+sudo asl-tts -n 63001 -t "The node public IP is ${IPADDR}"
 ```
 
-The TTS engine will start, create the audio, and execute the playback on the node. The playback follows normal `app_rpt` rules and will be played back as soon as its turn arrives. The command will not preempt or "talk over" other traffic on the node.
-
-Keep in mind the differences between quoting in a shell command. In general, the `"` and `'` work the same but the double-quote will allow variable substitution while the single quote will not. This can be useful if you want to create text based on a system condition. For example:
+The text or variable must not contain the same quote type used in the command unless it is escaped with a backslash, for example `"Nested \" mark"`. For long text, or text with awkward quoting, put the text in a file and use `-i`:
 
 ```
-TODAY=$(date +"%A, %B %d, %Y")
-sudo -u asterisk asl-tts -n 63001 -t "Today is ${TODAY}"
+sudo asl-tts -n 63001 -i /etc/asterisk/local/net-preamble.txt
 ```
 
-Obviously the above example is a bit contrived as the `date` command doesn't generate nice words such as "first", "seventeenth", etc. However, it demonstrates the flexibility of the tool. A script could be used to populate `$TODAY` with natural words. For a hypothetical example:
+`-i -` reads the text from standard input, so the output of another command can be spoken directly:
 
 ```
-TODAY=$(/path/to/today-script)
-sudo -u asterisk asl-tts -n 63001 -t "Today is ${TODAY}"
+/path/to/weather-script | sudo asl-tts -n 63001 -i -
 ```
 
-More complex message can be created with additional shell coding. As an example here's how the current public IP address of the system could be obtained and spoken:
-
-```
-IPADDR=$(wget -q -O - checkip.dyndns.com | grep -Po "[\d\.]+" | sed 's/\./ dot /g')
-MSG="The node public IP is ${IPADDR}"
-sudo -u asterisk asl-tts -n 63001 -t ${MSG}
-```
-
-A `bash` shell variable can generally hold up to a 2 Mb-sized string so any reasonably-formatted text can be stored in a variable and then played with the `-t` command. Keep in mind that the text or the variable contents must not contain the same quote type used in the command without escaping it with a backslash. For example `"Nested \" mark"`.
-
-!!! Warning "Temporary File Cleanups"
-    Note that temporary files are written to directories named `/tmp/asl-tts*` and are not automatically cleaned up because it's impossible to know when Asterisk will actually need/speak the file contents. If this becomes a space problem, put in a `systemd` timer unit or a `cron` job to delete old files in `/tmp/asl-tts*`. The command can simply be `rm -rf /tmp/asl-tts*`.
+!!! warning "Temporary File Cleanups"
+    Files for speaking are written to `/tmp/asl-tts-<user>/` (for example `/tmp/asl-tts-root` or `/tmp/asl-tts-asterisk`) and are not deleted automatically, because `asl-tts` cannot know when Asterisk will play them. Add `-c` to wait until the speech has played and then delete the file; this is not suited to long text or cron jobs. Otherwise, if space becomes a problem, use a `systemd` timer or a `cron` job to delete old files in `/tmp/asl-tts-*`.
 
 ## Creating a Sound File for Later
-To create the text for other usage, such as cron jobs, use the `-f FILE` option to specify where the file should be created. Do not use an extension, the file will be automatically appended with the `.ul` suffix.
+To make a sound file for other uses, such as an ID or a `cron` job announcement, use `-f FILE`. `-n` is not needed. Do not give an extension; the format's extension (`.ul` by default) is added. Use `-F` to choose another format: `ul`, `ulaw`, `gsm`, `wav`, `sln16` or `alaw`.
 
 For example:
 
 ```
-AUD_TEXT="The club net will begin in five minutes!"
-sudo -u asterisk asl-tts -n 460181 -t "${AUD_TEXT}" -f /tmp/netstartsin5
+sudo asl-tts -f /etc/asterisk/local/netstartsin5 -t "The club net will begin in five minutes!"
 ```
 
-This will create a sound file `/tmp/netstartsin5.ul` that can be used later with an asterisk playback such as:
+This creates `/etc/asterisk/local/netstartsin5.ul`, which can be played later with:
 
 ```
-asterisk -rx 'rpt playback 63001 /tmp/netstartsin5
+sudo asterisk -rx "rpt playback 63001 /etc/asterisk/local/netstartsin5"
 ```
 
-Note that `-n` is required but irrelevant to this use case.
+To make a voice ID for the `idrecording` setting in [`rpt.conf`](../config/rpt_conf.md):
+
+```
+sudo asl-tts -f /etc/asterisk/local/node-id -F ulaw -t "This is N, 0, C, A, L, L"
+```
 
 ## Voices
-By default, the package provides the voice "Amy" from [https://github.com/rhasspy/piper/blob/master/VOICES.md](https://github.com/rhasspy/piper/blob/master/VOICES.md). This voice is the closest voice to the default Asterisk and `app_rpt` sounds ("Allison"). It is possible to download other voices, for any language, and store the `.onnx` and
-`.onxx.json` files in `/var/lib/piper-tts` and then use them with the `-v` option. For example, to add the English (en\_GB) voice "Alan" from the voices repository:
+The `asl3-tts` package includes one voice, `en_US-norman-medium`, a US English male voice. The `-v` option of every command offers three choices:
 
-1. Download the `.onnx` and `.onnx.json` file to `/var/lib/piper-tts`
+| Choice | What it uses |
+|-|-|
+| `male` (default) | `en_US-norman-medium`, included in the package |
+| `female` | `en_US-kristin-medium`, from the `asl3-tts-voice-kristin` package |
+| `custom` | the voice, speaker and speed set in `/etc/asl3-tts/asl3-tts.conf` |
 
-2. Specify `-v en_GB-alan-low.onnx` on the command line to `asl-tts`. As an example:
+To use the female voice, install its package:
 
 ```
-sudo -u asterisk asl-tts -n 63001 -v en_GB-alan-low.onnx -t "Good morning"
+sudo apt install asl3-tts-voice-kristin
+sudo asl-tts -n 63001 -v female -t "Good morning"
 ```
 
-!!! note "File Quality"
-    Since all files are squashed down to 8K uLaw format, there is no value in the "medium" or "high" quality models. Always use the "low" quality model.
+Both packaged voices were trained on public domain LibriVox recordings and are public domain themselves. The default choice, and the voice, speaker and speed used by `custom`, are set in `/etc/asl3-tts/asl3-tts.conf`. `asl-tts-voice list` shows what each choice uses.
+
+### Adding Voices
+Hundreds more voices, in dozens of languages, are in the piper voice catalog and on [piperhub.org](https://piperhub.org/). Use [`asl-tts-voice`](../mans/asl-tts-voice.md) to find and install them:
+
+```
+asl-tts-voice list --remote --lang en
+sudo asl-tts-voice install en_US-libritts_r-medium
+sudo asl-tts-voice install https://piperhub.org/model/siwis-french-fr-medium/
+```
+
+Then use the voice by name. Voices with more than one speaker take a speaker id or name with `-s` (`asl-tts-voice info <voice> --speakers` lists them), and `-l` changes the speed (below `1.0` is faster, above `1.0` slower):
+
+```
+sudo asl-tts -n 63001 -v en_US-libritts_r-medium -s 100 -t "Good morning"
+```
+
+Voices are kept in `/var/lib/piper-tts`. Remove them with `sudo asl-tts-voice remove <voice>`.
+
+!!! note "Voice Quality"
+    Everything is converted to 8 kHz for the radio, so "low" voices (16 kHz) carry all the sound the node can send. "medium" voices are larger models that some listeners find more natural; they take about twice as long to speak. "x_low" voices are the fastest on slow systems.
+
+## Telemetry in a Piper Voice
+[`asl-tts-soundpack`](../mans/asl-tts-soundpack.md) speaks every prompt Asterisk and `app_rpt` use (numbers, letters, the phonetic alphabet, times, dates, telemetry such as "connected" and "the time is", and Asterisk's voicemail and conference prompts) in a piper voice, and saves them as a new Asterisk sound language.
+
+To build a pack in the male voice:
+
+```
+sudo asl-tts-soundpack build -v male
+```
+
+This builds about 620 prompts into `/usr/share/asterisk/sounds/en_male`, and takes about 9 minutes on a Raspberry Pi 4. Use `-S asl` to build only the numbers, letters, time words and `app_rpt` telemetry (about 230 prompts, about 2 minutes on a Pi 4).
+
+Then set the language in the `[options]` section of `/etc/asterisk/asterisk.conf` and restart Asterisk:
+
+```
+[options]
+defaultlanguage = en_male
+```
+
+Prompts that are not in the pack are still played, in the stock voice. Running `build` again only makes prompts that are missing or changed, so an interrupted build can be resumed. To change the wording of any prompt, or to say a word differently, see [`asl-tts-soundpack`](../mans/asl-tts-soundpack.md).
+
+## Announcing Nodes by Callsign
+When `app_rpt` announces a node, for example "node 2 0 0 0 connected", it first looks for a sound file named after the node number in its node names directory. [`asl-tts-nodenames`](../mans/asl-tts-nodenames.md) makes those files, so connections are announced by callsign: "W B 6 N I L connected".
+
+To make files for your own nodes and two others, looking up their callsigns in the AllStarLink node database:
+
+```
+sudo asl-tts-nodenames --local -n 2000 -n 27339
+```
+
+Then point `app_rpt` at the files in the node's stanza in [`rpt.conf`](../config/rpt_conf.md) and reload:
+
+```
+nodenames = /var/lib/asterisk/sounds/custom/nodenames
+```
+
+Callsigns can be spelled phonetically with `--style phonetic`, and the words can be changed with a template, for example `-T "{callsign}, {location}"`. Running the same command again only remakes files that changed, so it can be run from `cron` to follow callsign changes.
+
+## Upgrading from asl3-tts 2.x
+`asl3-tts` 3.0 is a rewrite. Existing `asl-tts -n ... -t ...` and `-f` commands keep working, with these changes:
+
+* The default voice is now `en_US-norman-medium`. The old `en_US-amy-low` voice is no longer included. Scripts that use `-v en_US-amy-low.onnx` must first reinstall it with `sudo asl-tts-voice install en_US-amy-low`.
+* Voices are named without `.onnx`, e.g. `-v en_GB-alan-low`. The older form `-v en_GB-alan-low.onnx` still works.
+* Voices added by hand to `/var/lib/piper-tts` still work, but single words may come out stretched or garbled. To fix that, install `python3-onnx` (`sudo apt install python3-onnx`) and reinstall the voice with `sudo asl-tts-voice install <voice> --force`.
+* `-n` is no longer needed with `-f`.
+* The `piper` command (`/usr/bin/piper`) is no longer installed.
 
 ## Reporting Bugs
 Report bugs to [https://github.com/AllStarLink/asl3-tts/issues](https://github.com/AllStarLink/asl3-tts/issues)
