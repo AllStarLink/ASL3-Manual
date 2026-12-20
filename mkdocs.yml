@@ -249,6 +249,7 @@ nav:
       - mans/asl3-update-astdb.md
       - mans/asl3-update-nodelist.md
       - mans/node-setup.md
+      - mans/radio-tune-menu.md
       - mans/sa818.md
       - mans/sa818-menu.md
       - mans/simpleusb-tune-menu.md

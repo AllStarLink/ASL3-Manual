@@ -45,7 +45,7 @@ The AllStar Node Setup Menu for a node sets:
 * the radio interface (for example SimpleUSB or USBRadio) and duplex type
 * whether node status is posted to `stats.allstarlink.org`
 * the node access list: limit connections to specific nodes (or calls), or block connections from them
-* the interface tuning CLI ([`simpleusb-tune-menu`](simpleusb-tune-menu.md) or `radio-tune-menu`)
+* the interface tuning CLI ([`simpleusb-tune-menu`](simpleusb-tune-menu.md) or [`radio-tune-menu`](radio-tune-menu.md))
 * customizations: optional settings from `/etc/asterisk/custom`, such as settings for a particular interface (for example SHARI or AIOC), a GPIO pin asserted when keyed, hotspot wait times or audio archiving. Customizations are available for nodes set up from the menu's templates
 
 ## FILES

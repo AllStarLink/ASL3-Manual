@@ -29,6 +29,7 @@ The following commands and tools are the primary AllStarLink ecosystem. Each ent
 | `asl-tts-voice` | Find, install and remove piper voices for `asl-tts` | [manpage](../mans/asl-tts-voice.md) | asl3-tts |
 | `asl-web-ui` | Web management interface for AllStarLink nodes | [ASL Web UI](../web-ui/index.md) and [manpage](../mans/asl-web-ui.md) | asl-web-ui |
 | `node-setup` | Text-based menu for setting up nodes, normally run from `asl-menu` | [Menu Use](menu.md#node-settings) and [manpage](../mans/node-setup.md) | asl3-menu |
+| `radio-tune-menu` | Utility to help test, adjust, and configure devices using the USBRadio interface | Menu Use and [manpage](../mans/radio-tune-menu.md) | asl3-asterisk |
 | `sa818` | CLI tool for configuration SA818/DRA818-based radio modules. Use `sa818-menu` in most cases. | [SA818 Page](../adv-topics/sa818modules.md) and [manpage](../mans/sa818.md) | asl3 |
 | `sa818-menu` | Menu for configuring SA818/DRA818-based radio modules | [SA818 Page](../adv-topics/sa818modules.md) and [manpage](../mans/sa818-menu.md) | asl3 |
 | `simpleusb-tune-menu` | Utility to help test, adjust, and configure devices using the SimpleUSB Radio interface | Menu Use and [manpage](../mans/simpleusb-tune-menu.md) | asl3 |
