@@ -18,7 +18,7 @@ Optional arguments:
 
 `-h`, `--help`: show this help message and exit
 
-`--when <when>`: when to play in 24 hour format `HHMM`. Not specifying `--when` will result in the audio playing immediately
+`--when <when>`: when to play in 24 hour format `HHMM`; it must be later today. Not specifying `--when` will result in the audio playing immediately
 
 `--source {arn,aan}`: news to play: `arn` for Amateur Radio Newsline (the default), or `aan` for ARRL Audio News
 

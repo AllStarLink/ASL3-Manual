@@ -14,7 +14,7 @@ Usage:
 `asl-check-install` gathers information about an ASL3 installation that is useful when asking for help. It prints:
 
 * the installed versions of the ASL3-related packages, as reported by `asl-show-version`
-* any `ERROR` lines in `/var/log/asterisk/messages.log`, along with the Asterisk startup lines around them, or a message that there are none
+* any `ERROR` lines in `/var/log/asterisk/messages.log`, together with the log's Asterisk startup lines so each error can be placed between restarts, or a message that there are none
 
 The output can be pasted into a forum post or a GitHub issue.
 
