@@ -7,14 +7,16 @@
 Usage: 
 
 ```
-/usr/bin/sa818-menu [-h] [--apply] [--debug]
+/usr/bin/sa818-menu [-h] [--conf <config-file>] [--apply] [--debug]
 ```
 
 Optional arguments:
 
 `-h`: show usage help
 
-`--apply`: (Re-)apply the saved configuration from `/etc/sa818.conf` to the SA818 (without the menu)
+`--conf <config-file>`: "saved" configuration file. Default is `/etc/sa818.conf`
+
+`--apply`: (Re-)apply the saved configuration (from `/etc/sa818.conf`, or the `--conf` file) to the SA818 (without the menu)
 
 `--debug`: change logging to debug level
 
@@ -23,9 +25,12 @@ sa818-menu - Configure an SA818 device using an interactive menu
 
 With no options, executing `sudo sa818-menu` will open a menu driven utility for configuring an SA818 module.
 
-The configuration will be saved in `/etc/sa818.conf`, and can be re-applied from the command line using `sudo sa818-menu --apply`.
+The configuration will be saved in `/etc/sa818.conf`, and can be re-applied from the command line using `sudo sa818-menu --apply`. The `--conf` argument can be used to specify an alternate "saved" configuration file.
 
 The `sa818-menu` utility is a menu driven front end for the `sa818` programming utility. As such, see the [`sa818`](./sa818.md) page for valid option ranges and defaults.
+
+## SEE ALSO
+[`sa818`](./sa818.md)
 
 ## BUGS
 Report bugs to https://github.com/AllStarLink/ASL3/issues

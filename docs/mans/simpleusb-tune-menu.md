@@ -27,6 +27,9 @@ You will be able to adjust outgoing (TX) audio and check incoming (RX) audio lev
 !!! note "CTCSS Configuration"
     Many USB interfaces do not provide COS and CTCSS hardware signals (e.g. personal hotspot interfaces). For these interfaces you need to change the <mark>CTCSS From</mark> setting to 'no'. If this setting is not correct, you will find you are unable to ***kerchunk*** your node.
 
+## SEE ALSO
+[`radio-tune-menu`](radio-tune-menu.md) for USBRadio interfaces
+
 ## BUGS
 Report bugs to https://github.com/AllStarLink/ASL3/issues
 

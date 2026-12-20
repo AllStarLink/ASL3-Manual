@@ -184,7 +184,6 @@ nav:
       - adv-topics/appauth.md
       - adv-topics/fallback-ap.md
       - adv-topics/totp-auth.md
-      - adv-topics/uefi-secureboot.md
     - <span>VOTER/RTCM</span>:
       - voter/voter-firmware.md
       - voter/voter-gps.md
@@ -226,13 +225,31 @@ nav:
       - voter/voter-menus.md
     - <span>Command Reference</span>:
       - mans/index.md
+      - mans/allmon3.md
+      - mans/allmon3-cmd-client.md
       - mans/allmon3-passwd.md
+      - mans/allmon3-status-client.md
+      - mans/allmon3-voter-client.md
       - mans/asl-backup-menu.md
+      - mans/asl-check-install.md
       - mans/asl-find-sound.md
+      - mans/asl-menu.md
+      - mans/asl-node-auth-check.md
       - mans/asl-node-lookup.md
       - mans/asl-play-arn.md
+      - mans/asl-repo-switch.md
       - mans/asl-say.md
-      - mans/asl-setup-dkms-mok.md
+      - mans/asl-show-version.md
+      - mans/asl-telemetry.md
+      - mans/asl-tts.md
+      - mans/asl-tts-nodenames.md
+      - mans/asl-tts-soundpack.md
+      - mans/asl-tts-voice.md
+      - mans/asl-web-ui.md
+      - mans/asl3-update-astdb.md
+      - mans/asl3-update-nodelist.md
+      - mans/node-setup.md
+      - mans/radio-tune-menu.md
       - mans/sa818.md
       - mans/sa818-menu.md
       - mans/simpleusb-tune-menu.md
