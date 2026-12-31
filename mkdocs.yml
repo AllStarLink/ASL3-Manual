@@ -36,17 +36,13 @@ theme:
     - toc.follow
     - toc.integrate
   logo: assets/allstar-logo.png
-  # Barlow is loaded from jsDelivr in extra_css, as on the website
+  # Inter is self-hosted through extra_css.
   font: false
   favicon: assets/allstarlink.png
   palette:
     scheme: allstarlink
 extra_css:
-  # Barlow has no variable version: load the four weights the theme uses
-  - https://cdn.jsdelivr.net/npm/@fontsource/barlow@5/400.css
-  - https://cdn.jsdelivr.net/npm/@fontsource/barlow@5/500.css
-  - https://cdn.jsdelivr.net/npm/@fontsource/barlow@5/600.css
-  - https://cdn.jsdelivr.net/npm/@fontsource/barlow@5/700.css
+  - stylesheets/inter.css
   - stylesheets/extra.css
 extra:
   consent:

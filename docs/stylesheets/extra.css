@@ -75,7 +75,7 @@
   --md-footer-bg-color: var(--asl-night);
   --md-footer-bg-color--dark: #050f16;
 
-  --md-text-font-family: "Barlow", system-ui, -apple-system,
+  --md-text-font-family: "Inter", system-ui, -apple-system,
     "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --md-code-font-family: ui-monospace, SFMono-Regular, Consolas,
     "Liberation Mono", Menlo, monospace;
@@ -310,6 +310,10 @@ code, kbd, pre {
   font-size: .8rem;
   line-height: 1.65;
   letter-spacing: 0;
+}
+
+.md-typeset p {
+  line-height: 1.3;
 }
 
 .md-typeset a {
